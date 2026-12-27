@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import ScrollingHeading from "./ScrollingHeading";
-import { cn } from "@/lib/utils";
 import { useState } from "preact/hooks";
+
+import { cn } from "@/lib/utils";
+
+import ScrollingHeading from "./ScrollingHeading";
 
 const titleAnimate = {
   exit: { y: -10, opacity: 0 },

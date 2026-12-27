@@ -1,10 +1,11 @@
 ---
 import "@/styles/prose.css";
 import type { CollectionEntry } from "astro:content";
-import Head from "../components/Head.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import TableOfContents from "../components/TableOfContents.astro";
+
+import PageHead from "@/components/PageHead.astro";
+import ScrollingHeading from "@/components/ScrollingHeading";
+import { Badge } from "@/components/ui/badge";
+import { SITE_AUTHOR } from "@/consts";
 import {
   cn,
   formatDate,
@@ -12,10 +13,11 @@ import {
   readingTime,
   removeSpecialChars,
 } from "@/lib/utils";
-import PageHead from "@/components/PageHead.astro";
-import { Badge } from "@/components/ui/badge";
-import { SITE_AUTHOR } from "@/consts";
-import ScrollingHeading from "@/components/ScrollingHeading";
+
+import Footer from "../components/Footer.astro";
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import TableOfContents from "../components/TableOfContents.astro";
 
 type Props = CollectionEntry<"blog">;
 const post = Astro.props;
@@ -43,9 +45,7 @@ const toc = parseTOC(post.rendered);
         !post.data.heroImage && "h-40",
       )}
     >
-      <div
-        class="absolute left-1/2 -translate-x-1/2 overflow-hidden h-16 w-screen bottom-0 pointer-events-none"
-      >
+      <div class="absolute left-1/2 -translate-x-1/2 overflow-hidden h-16 w-screen bottom-0 pointer-events-none">
         <ScrollingHeading
           client:only="preact"
           heading={removeSpecialChars(post.data.title.split(" ")[0])}
@@ -62,39 +62,29 @@ const toc = parseTOC(post.rendered);
         <span class="block text-sm text-white mb-2">
           {formatDate(post.data.pubDate)} · {readingTime(post.body)}
         </span>
-        <h1
-          class="relative inline-block mx-auto text-2xl font-bold text-left mb-2 uppercase text-white"
-        >
-          <span>
-            {post.data.title}
-          </span>
+        <h1 class="relative inline-block mx-auto text-2xl font-bold text-left mb-2 uppercase text-white">
+          <span>{post.data.title}</span>
         </h1>
 
-        {
-          post.data.heroImage && (
-            <img
-              width={1020}
-              height={510}
-              src={post.data.heroImage}
-              alt="hero"
-              class="w-full h-72 object-cover rounded-lg mb-4 mt-6"
-            />
-          )
-        }
+        {post.data.heroImage && (
+          <img
+            width={1020}
+            height={510}
+            src={post.data.heroImage}
+            alt="hero"
+            class="w-full h-72 object-cover rounded-lg mb-4 mt-6"
+          />
+        )}
         <div class="flex gap-2 flex-wrap">
-          {
-            post.data.tags.map((tag) => (
-              <a href={`/tags/${tag}`} class="no-underline">
-                <Badge key={tag}>#{tag}</Badge>
-              </a>
-            ))
-          }
+          {post.data.tags.map((tag) => (
+            <a href={`/tags/${tag}`} class="no-underline">
+              <Badge key={tag}>#{tag}</Badge>
+            </a>
+          ))}
         </div>
       </section>
 
-      <div
-        class="2xl:grid 2xl:grid-cols-[minmax(0px,1fr)_min(56rem,100%)_minmax(0px,1fr)] flex flex-col max-w-4xl 2xl:max-w-screen gap-x-6 mt-6 mx-auto"
-      >
+      <div class="2xl:grid 2xl:grid-cols-[minmax(0px,1fr)_min(56rem,100%)_minmax(0px,1fr)] flex flex-col max-w-4xl 2xl:max-w-screen gap-x-6 mt-6 mx-auto">
         <TableOfContents toc={toc} />
         <section class="prose">
           <slot />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { wrap } from "@motionone/utils";
 import {
   motion,
   useAnimationFrame,
@@ -8,7 +8,7 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { wrap } from "@motionone/utils";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   heading: string;
@@ -43,7 +43,7 @@ const ScrollingHeading = ({ heading, className = "" }: Props) => {
         baseX.set(-(singleItemWidth * 9 + gap * (9 - 1)));
       }
     });
-  }, [baseX.set]);
+  }, [baseX]);
 
   const x = useTransform(
     baseX,

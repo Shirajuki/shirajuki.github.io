@@ -18,6 +18,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Install, build, and upload your site
         uses: withastro/action@v3
+        with:
+          node-version: 24 # Astro 7 needs >=22.23.4, the action defaults to 20
 
   deploy:
     needs: build

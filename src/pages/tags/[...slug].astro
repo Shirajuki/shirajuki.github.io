@@ -1,10 +1,10 @@
 ---
-import Layout from "@/layouts/Layout.astro";
 import PageHead from "@/components/PageHead.astro";
-import Title from "@/components/Title";
 import PostWrapper from "@/components/PostWrapper";
-import { getAllTags, getPostsByTag } from "@/lib/posts";
+import Title from "@/components/Title";
 import { SITE_AUTHOR, SITE_DESCRIPTION } from "@/consts";
+import Layout from "@/layouts/Layout.astro";
+import { getAllTags, getPostsByTag } from "@/lib/posts";
 
 export async function getStaticPaths() {
   const tags = await getAllTags();

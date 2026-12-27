@@ -1,14 +1,13 @@
 ---
 import "@/styles/global.css";
+import Link from "@/components/Link.astro";
+import PageHead from "@/components/PageHead.astro";
+import PostWrapper from "@/components/PostWrapper";
+import Title from "@/components/Title";
+import { Button } from "@/components/ui/button";
 import { SITE_AUTHOR, SITE_DESCRIPTION } from "@/consts";
 import HeroLayout from "@/layouts/HeroLayout.astro";
-import PageHead from "@/components/PageHead.astro";
-
 import { getAllPosts } from "@/lib/posts";
-import { Button } from "@/components/ui/button";
-import Link from "@/components/Link.astro";
-import Title from "@/components/Title";
-import PostWrapper from "@/components/PostWrapper";
 
 const posts = await getAllPosts({ limit: 3 });
 ---

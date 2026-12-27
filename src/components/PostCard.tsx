@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+
 import { formatDate, readingTime, type Post } from "@/lib/utils";
+
 import { Badge } from "./ui/badge";
 
 type Props = {

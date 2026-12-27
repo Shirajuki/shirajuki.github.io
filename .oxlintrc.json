@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true },
+  "rules": {
+    "eslint/no-param-reassign": "error",
+    "eslint/default-param-last": "error",
+    "eslint/one-var": ["error", "never"],
+    "eslint/no-else-return": "error",
+    "eslint/prefer-const": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-enum-initializers": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/consistent-type-imports": "error",
+    "unicorn/prefer-number-properties": "error",
+    "react/self-closing-comp": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "rules": {
+        "eslint/prefer-const": "off",
+        "typescript/consistent-type-imports": "off"
+      }
+    }
+  ]
+}

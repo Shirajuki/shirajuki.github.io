@@ -46,16 +46,18 @@ export type Post = {
 };
 
 export type TOCEntry = {
-  depth: number
-  slug: string
-  text: string
-}
+  depth: number;
+  slug: string;
+  text: string;
+};
 
 export type PostMetadata = {
-  headings: TOCEntry[]
-}
+  headings: TOCEntry[];
+};
 
-export function parseTOC(renderedContent: RenderedContent | undefined): TOCEntry[] {
-   const { headings } = (renderedContent?.metadata || {}) as PostMetadata;
+export function parseTOC(
+  renderedContent: RenderedContent | undefined,
+): TOCEntry[] {
+  const { headings } = (renderedContent?.metadata || {}) as PostMetadata;
   return headings;
 }

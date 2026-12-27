@@ -2,8 +2,7 @@
   "recommendations": [
     "astro-build.astro-vscode",
     "unifiedjs.vscode-mdx",
-    "esbenp.prettier-vscode",
-    "biomejs.biome"
+    "oxc.oxc-vscode"
   ],
   "unwantedRecommendations": []
 }

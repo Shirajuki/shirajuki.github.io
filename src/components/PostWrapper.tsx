@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import PostCard from "./PostCard";
+
 import type { Post } from "@/lib/utils";
+
+import PostCard from "./PostCard";
 
 const postAnimate = {
   exit: { y: -10, opacity: 0 },

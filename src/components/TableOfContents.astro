@@ -10,15 +10,13 @@ const { toc } = Astro.props;
 <section class="toc">
   <h2 class="text-base font-bold mb-2">Table of Contents</h2>
   <ul>
-    {
-      toc?.map((heading) => (
-        <li>
-          <a href={`#${heading.slug}`} class={`depth-${heading.depth}`}>
-            {heading.text}
-          </a>
-        </li>
-      ))
-    }
+    {toc?.map((heading) => (
+      <li>
+        <a href={`#${heading.slug}`} class={`depth-${heading.depth}`}>
+          {heading.text}
+        </a>
+      </li>
+    ))}
   </ul>
 </section>
 

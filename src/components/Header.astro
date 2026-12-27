@@ -1,7 +1,8 @@
 ---
+import { NAV_LINKS } from "@/consts";
+
 import Link from "./Link.astro";
 import ScrollBar from "./ScrollBar";
-import { NAV_LINKS } from "@/consts";
 
 const path = Astro.url.pathname;
 ---
@@ -12,9 +13,7 @@ const path = Astro.url.pathname;
   transition:persist
 >
   <ScrollBar client:load />
-  <nav
-    class="flex space-between items-center justify-between py-4 px-4 lg:px-0"
-  >
+  <nav class="flex space-between items-center justify-between py-4 px-4 lg:px-0">
     <a href="/-" class="flex items-center no-underline text-white">
       <img
         src="/logo.webp"
@@ -26,16 +25,14 @@ const path = Astro.url.pathname;
       <span class="fancy-font text-2xl ml-2 mt-1">Shirajuki</span>
     </a>
     <div class="flex gap-2 text-sm">
-      {
-        NAV_LINKS.map((item) => (
-          <Link
-            href={item.href}
-            class="hover:text-white no-underline font-normal"
-          >
-            {item.label}
-          </Link>
-        ))
-      }
+      {NAV_LINKS.map((item) => (
+        <Link
+          href={item.href}
+          class="hover:text-white no-underline font-normal"
+        >
+          {item.label}
+        </Link>
+      ))}
     </div>
   </nav>
 </header>
